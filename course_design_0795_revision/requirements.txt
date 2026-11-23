@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+osqp
+gymnasium
+stable-baselines3
+torch

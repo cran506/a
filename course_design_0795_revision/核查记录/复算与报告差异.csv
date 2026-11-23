@@ -1,0 +1,15 @@
+﻿指标位置,中文指标,本环境复算值,原报告存档值
+ch5_digital_pid.aggressive.heavy_peak_abs_error_mm,ch5_digital_pid / 激进增益 / 重载最大绝对误差（mm）,5.361,5.39
+ch5_digital_pid.aggressive.heavy_rms_error_mm,ch5_digital_pid / 激进增益 / 重载均方根误差（mm）,4.255,4.265
+ch5_digital_pid.aggressive.final_error_mm,ch5_digital_pid / 激进增益 / 最终误差（mm）,0.2344,0.4598
+ch5_digital_pid.aggressive.last_100ms_p2p_mm,ch5_digital_pid / 激进增益 / 末 100 ms 位移峰峰值（mm）,3.039,2.817
+ch5_digital_pid.aggressive.last_100ms_mean_mm,ch5_digital_pid / 激进增益 / 末 100 ms 位移误差均值（mm）,-0.354,-0.319
+ch5_digital_pid.aggressive.kq_decline_percent,ch5_digital_pid / 激进增益 / 流量增益衰减（%）,63.62,63.61
+ch5_digital_pid.aggressive.p1_light_mpa,ch5_digital_pid / 激进增益 / 轻载无杆腔压力（MPa）,2.01,2.02
+ch5_digital_pid.aggressive.max_pressure_mpa,ch5_digital_pid / 激进增益 / 峰值压力（MPa）,20.57,20.63
+ch5_digital_pid.aggressive.tv_v,ch5_digital_pid / 激进增益 / 控制电压总变差（V）,326.6,316.35
+ch5_digital_pid.unfiltered.final_error_mm,ch5_digital_pid / 无微分滤波 / 最终误差（mm）,-0.2653,-0.2656
+ch5_digital_pid.unfiltered.last_100ms_p2p_mm,ch5_digital_pid / 无微分滤波 / 末 100 ms 位移峰峰值（mm）,0.188,0.189
+ch5_digital_pid.unfiltered.tv_v,ch5_digital_pid / 无微分滤波 / 控制电压总变差（V）,122.3,122.64
+ch7_ltv_mpc.mpc_input.p2_max_mpa,ch7_ltv_mpc / 仅输入约束的预测控制 / 有杆腔峰值压力（MPa）,26.77,26.76
+ch7_ltv_mpc.mpc_input.tv_v,ch7_ltv_mpc / 仅输入约束的预测控制 / 控制电压总变差（V）,44.23,44.25

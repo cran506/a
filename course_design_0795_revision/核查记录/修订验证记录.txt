@@ -1,0 +1,21 @@
+修订验证记录
+
+mod_ch2_filtering.py：主入口显示以外的代码语法树完全一致
+mod_ch3_digital_twin.py：主入口显示以外的代码语法树完全一致
+mod_ch4_identification.py：主入口显示以外的代码语法树完全一致
+mod_ch5_digital_pid.py：主入口显示以外的代码语法树完全一致
+mod_ch6_model_assisted.py：主入口显示以外的代码语法树完全一致
+mod_ch7_ltv_mpc.py：主入口显示以外的代码语法树完全一致
+mod_ch8_sac_hocbf.py：主入口显示以外的代码语法树完全一致
+mod_unified_benchmark.py：主入口显示以外的代码语法树完全一致
+config_0795.py：字节完全一致
+results_summary_0795.json：字节完全一致
+models：全部文件字节完全一致
+figures：全部文件字节完全一致
+一键入口：全部实验调用、运行参数、数据写入和命令行解析保持一致
+全部 Python 源码语法检查通过
+八个模块的报告存档中文显示均通过独立运行检查
+Word：仅正文 XML 发生变化，图像、样式、页眉页脚与其余压缩包部件均保持原样
+PDF：保留原 29 页；除参考文献页及清单页外，27 页像素比对完全一致（另行运行检查）。
+六个实验模块已在本环境实际复算；14 个非耗时差异已列出，未强行覆盖为原报告值。
+本次未重训 SAC，也未执行两个依赖 PyTorch 的实验模块；没有宣称完成这些运行。

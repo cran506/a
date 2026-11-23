@@ -1,0 +1,332 @@
+{
+  "student_id_suffix": "0795",
+  "seed": 795,
+  "ch2_filtering": {
+    "seed": 795,
+    "fs_hz": 1000.0,
+    "pump_ripple_hz": 225.0,
+    "cutoff_hz": 50.0,
+    "spike_times_s": [
+      0.025,
+      0.042,
+      0.089
+    ],
+    "snr_raw_db": 20.09,
+    "snr_clean_db": 43.83,
+    "snr_gain_db": 23.73,
+    "steady_rmse_raw_mpa": 0.9894,
+    "steady_rmse_clean_mpa": 0.0644,
+    "max_spike_err_raw_mpa": 5.064,
+    "max_spike_err_after_med_mpa": 0.327,
+    "ripple_attenuation_225hz_db": 29.28,
+    "step_50pct_phase_lag_ms": 4.03,
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch2_filtering.png"
+  },
+  "ch3_digital_twin": {
+    "u_cmd": 0.4,
+    "tau_v_ms": 15.0,
+    "v_steady_m_s": 0.4482,
+    "p1_steady_mpa": 2.46,
+    "p2_steady_mpa": 4.73,
+    "p2_to_p1_ratio": 1.923,
+    "contact_time_s": 0.91,
+    "p1_contact_peak_mpa": 21.0,
+    "p2_min_mpa": 0.1004,
+    "x_final_m": 0.4042,
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch3_digital_twin.png"
+  },
+  "ch4_identification": {
+    "seed": 795,
+    "de_objective": 0.097885,
+    "de_iterations": 16,
+    "de_evaluations": 816,
+    "parameters": [
+      {
+        "name": "beta_e",
+        "true": 800000000.0,
+        "nominal": 1400000000.0,
+        "identified": 752121763.4593171,
+        "rel_error_pct": -5.98
+      },
+      {
+        "name": "C_ip",
+        "true": 5e-12,
+        "nominal": 1e-13,
+        "identified": 1.7339417144852937e-13,
+        "rel_error_pct": -96.53
+      },
+      {
+        "name": "sigma",
+        "true": 20000.0,
+        "nominal": 1000.0,
+        "identified": 19568.92055325621,
+        "rel_error_pct": -2.16
+      },
+      {
+        "name": "Fc",
+        "true": 15000.0,
+        "nominal": 1000.0,
+        "identified": 15285.022236208695,
+        "rel_error_pct": 1.9
+      }
+    ],
+    "blind_test": {
+      "p1_ss_true_mpa": 4.569,
+      "p1_ss_nom_mpa": 2.5119,
+      "p1_ss_est_mpa": 4.5747,
+      "rmse_x_nom_mm": 30.73,
+      "rmse_x_est_mm": 0.12,
+      "rmse_p1_nom_mpa": 2.086,
+      "rmse_p1_est_mpa": 0.0574,
+      "disp_rmse_reduction_pct": 99.61,
+      "pres_rmse_reduction_pct": 97.25
+    },
+    "figure_step_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch4_blind_step.png",
+    "figure_bode_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch4_bode.png"
+  },
+  "ch5_digital_pid": {
+    "conservative": {
+      "kp": 3.8,
+      "alpha": 0.85,
+      "heavy_peak_abs_error_mm": 17.602,
+      "heavy_rms_error_mm": 15.549,
+      "full_rmse_mm": 8.381,
+      "final_error_mm": 0.0089,
+      "last_100ms_p2p_mm": 0.025,
+      "last_100ms_mean_mm": 0.022,
+      "kq_decline_percent": 63.71,
+      "p1_light_mpa": 1.94,
+      "p1_heavy_mpa": 18.49,
+      "max_pressure_mpa": 21.03,
+      "tv_v": 30.9,
+      "sensor_lsb_mm": 0.07324
+    },
+    "aggressive": {
+      "kp": 16.0,
+      "alpha": 0.85,
+      "heavy_peak_abs_error_mm": 5.39,
+      "heavy_rms_error_mm": 4.265,
+      "full_rmse_mm": 2.313,
+      "final_error_mm": 0.4598,
+      "last_100ms_p2p_mm": 2.817,
+      "last_100ms_mean_mm": -0.319,
+      "kq_decline_percent": 63.61,
+      "p1_light_mpa": 2.02,
+      "p1_heavy_mpa": 18.49,
+      "max_pressure_mpa": 20.63,
+      "tv_v": 316.35,
+      "sensor_lsb_mm": 0.07324
+    },
+    "unfiltered": {
+      "kp": 3.8,
+      "alpha": 0.0,
+      "heavy_peak_abs_error_mm": 17.598,
+      "heavy_rms_error_mm": 15.525,
+      "full_rmse_mm": 8.373,
+      "final_error_mm": -0.2656,
+      "last_100ms_p2p_mm": 0.189,
+      "last_100ms_mean_mm": -0.248,
+      "kq_decline_percent": 63.74,
+      "p1_light_mpa": 1.92,
+      "p1_heavy_mpa": 18.49,
+      "max_pressure_mpa": 20.76,
+      "tv_v": 122.64,
+      "sensor_lsb_mm": 0.07324
+    },
+    "quantization_probe": {
+      "raw_deriv_rms_v": 0.0557,
+      "filtered_deriv_rms_v": 0.0065,
+      "reduction_percent": 88.37
+    },
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch5_digital_pid.png"
+  },
+  "ch6_model_assisted": {
+    "pid": {
+      "startup_delay_ms": 94.0,
+      "startup_peak_vel_m_s": 0.0487,
+      "load_min_vel_m_s": 0.1139,
+      "load_vel_drop_pct": 43.07,
+      "load_max_err_mm": 1.507,
+      "full_rmse_mm": 0.498,
+      "p1_peak_mpa": 16.28,
+      "u_cruise_light_v": 2.5,
+      "u_cruise_heavy_v": 4.37,
+      "tv_v": 16.49
+    },
+    "ff_nom": {
+      "startup_delay_ms": 1.0,
+      "startup_peak_vel_m_s": 0.0302,
+      "load_min_vel_m_s": 0.1138,
+      "load_vel_drop_pct": 43.09,
+      "load_max_err_mm": 1.507,
+      "full_rmse_mm": 0.403,
+      "p1_peak_mpa": 16.28,
+      "u_cruise_light_v": 2.5,
+      "u_cruise_heavy_v": 4.37,
+      "tv_v": 14.81
+    },
+    "ff_full": {
+      "startup_delay_ms": 1.0,
+      "startup_peak_vel_m_s": 0.0302,
+      "load_min_vel_m_s": 0.1872,
+      "load_vel_drop_pct": 6.38,
+      "load_max_err_mm": 0.105,
+      "full_rmse_mm": 0.088,
+      "p1_peak_mpa": 16.21,
+      "u_cruise_light_v": 2.5,
+      "u_cruise_heavy_v": 4.23,
+      "tv_v": 8.83
+    },
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch6_model_assisted.png"
+  },
+  "ch7_ltv_mpc": {
+    "pid": {
+      "max_pos_mm": 55.89,
+      "overshoot_pct": 11.79,
+      "p2_max_mpa": 23.8,
+      "pressure_safe_le_21mpa": false,
+      "peak_vel_m_s": 1.118,
+      "tv_v": 36.27,
+      "avg_solve_ms": 0.005
+    },
+    "mpc_input": {
+      "max_pos_mm": 50.75,
+      "overshoot_pct": 1.5,
+      "p2_max_mpa": 26.76,
+      "pressure_safe_le_21mpa": false,
+      "peak_vel_m_s": 1.118,
+      "tv_v": 44.25,
+      "avg_solve_ms": 25.816
+    },
+    "mpc_full": {
+      "max_pos_mm": 50.76,
+      "overshoot_pct": 1.52,
+      "p2_max_mpa": 20.97,
+      "pressure_safe_le_21mpa": true,
+      "peak_vel_m_s": 1.118,
+      "tv_v": 45.4,
+      "avg_solve_ms": 26.093
+    },
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch7_ltv_mpc.png"
+  },
+  "ch8_sac_hocbf": {
+    "seed": 795,
+    "total_timesteps": 300000,
+    "train_seconds": 254.9,
+    "episodes": 3000,
+    "init_reward_avg": -259.05,
+    "final_reward_avg": -9.01,
+    "init_entropy_u": 2.678,
+    "final_entropy_u": 0.222,
+    "hocbf_crash_time_s": 0.1045,
+    "hocbf_max_safe_pos_mm": 97.89,
+    "quantization": {
+      "total_params": 17409,
+      "sparsity_pct": 56.52,
+      "fp32_kb": 68.0,
+      "int8_pruned_kb": 7.39,
+      "infer_ms": 0.0085
+    },
+    "mismatch_test": {
+      "pid": {
+        "min_ev_mms": -74.94,
+        "rmse_ev_mms": 15.05,
+        "steady_ev_mms": 0.01,
+        "peak_u_v": 8.75,
+        "steady_u_v": 6.66,
+        "tv_v": 10.94
+      },
+      "ff": {
+        "min_ev_mms": -100.94,
+        "rmse_ev_mms": 63.59,
+        "steady_ev_mms": -64.46,
+        "peak_u_v": 5.35,
+        "steady_u_v": 5.35,
+        "tv_v": 1.85
+      },
+      "sac_fp32": {
+        "min_ev_mms": -48.33,
+        "rmse_ev_mms": 6.8,
+        "steady_ev_mms": 1.38,
+        "peak_u_v": 9.96,
+        "steady_u_v": 6.68,
+        "tv_v": 15.14
+      },
+      "sac_int8": {
+        "min_ev_mms": -48.31,
+        "rmse_ev_mms": 6.74,
+        "steady_ev_mms": 1.45,
+        "peak_u_v": 9.95,
+        "steady_u_v": 6.68,
+        "tv_v": 14.75
+      }
+    },
+    "fp32_int8_max_diff_mms": 0.496,
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_ch8_sac_hocbf.png"
+  },
+  "unified_benchmark": {
+    "seed": 795,
+    "scenario": {
+      "ts_ms": 2.0,
+      "duration_s": 1.0,
+      "load_step_n": 5000.0,
+      "load_window_s": [
+        0.3,
+        0.65
+      ],
+      "beta_drop_pct": 50.0,
+      "pressure_redline_mpa": 21.0
+    },
+    "controllers": {
+      "pid": {
+        "rmse_full_mm": 7.769,
+        "rmse_scurve_mm": 3.449,
+        "mae_disturbance_mm": 8.26,
+        "tv_v": 407.01,
+        "p_max_mpa": 21.16,
+        "p1_max_mpa": 21.0,
+        "p2_max_mpa": 21.16,
+        "safety_pass_le_21mpa": false,
+        "step_overshoot_pct": 15.33,
+        "avg_step_ms": 0.222
+      },
+      "model_assisted": {
+        "rmse_full_mm": 6.606,
+        "rmse_scurve_mm": 1.82,
+        "mae_disturbance_mm": 4.222,
+        "tv_v": 357.89,
+        "p_max_mpa": 21.07,
+        "p1_max_mpa": 20.53,
+        "p2_max_mpa": 21.07,
+        "safety_pass_le_21mpa": false,
+        "step_overshoot_pct": 12.47,
+        "avg_step_ms": 0.25
+      },
+      "ltv_mpc": {
+        "rmse_full_mm": 7.225,
+        "rmse_scurve_mm": 0.612,
+        "mae_disturbance_mm": 3.512,
+        "tv_v": 112.9,
+        "p_max_mpa": 20.55,
+        "p1_max_mpa": 17.87,
+        "p2_max_mpa": 20.55,
+        "safety_pass_le_21mpa": true,
+        "step_overshoot_pct": 6.37,
+        "avg_step_ms": 24.979
+      },
+      "sac_hocbf": {
+        "rmse_full_mm": 7.672,
+        "rmse_scurve_mm": 1.1,
+        "mae_disturbance_mm": 3.778,
+        "tv_v": 146.13,
+        "p_max_mpa": 16.02,
+        "p1_max_mpa": 16.02,
+        "p2_max_mpa": 10.14,
+        "safety_pass_le_21mpa": true,
+        "step_overshoot_pct": 0.0,
+        "avg_step_ms": 0.742
+      }
+    },
+    "figure_path": "C:\\Users\\86138\\.gemini\\antigravity\\scratch\\course_design_0795\\figures\\fig_unified_benchmark.png"
+  }
+}

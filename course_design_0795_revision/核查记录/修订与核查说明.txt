@@ -1,0 +1,108 @@
+参考文献与工程修订核查说明
+核查日期：2026-11-23
+
+一、核查结论
+参考文献逐条检索，结果以 CSV 的证据链接和限制说明为准。
+[1] 已将学院课程讲义改为崔岩《智能流体传动与控制》，武汉：华中科技大学出版社，2026。
+    用户提供书目记录及外部图书条目支持 ISBN 9787577232898；没有声称已核验实体书版权页。
+[5] 原条目未查到可靠对应记录，替换为可追溯的关景泰《机电液控制技术》，上海：同济大学出版社，2003。
+[8] 按原书扉页和版权页，将出版地 Santa Barbara 更正为 Madison, WI。
+其余条目可检索到对应出版物，核对了作者、题名、年份、卷期或会议、页码。真实性核查不代表已逐页审读全部原文，也不替代正文论据适配性审阅。
+
+二、本次修改范围
+仅新增中文显示层及报告存档核对入口，替换各章节脚本末尾的英文键字典打印；一键入口增加各模块中文摘要。
+物理模型、控制算法、奖励函数、随机种子、训练设置、已存模型权重、JSON 指标和原 9 张图表均保留。
+Word 和 PDF 同步修订三条参考文献，并从清单 B.1 删除报告生成命令；PDF 保持原 29 页，在原版式上做局部文字修订，并非本次重新由 Word 全文排版导出。
+提交工程中已移除 build_report_docx.py、report_utils.py 及全部字节码缓存；无需提交文档生成源码。
+
+三、结果如何对应报告
+python show_report_results.py：读取原 results_summary_0795.json，中文逐项核对原报告，完全只读。
+python show_report_results.py --chapter ch2_filtering：只核对第 2.1 节；其他模块名见 --help。
+python run_all_experiments.py --reuse-cache：复用已存 DE 与 SAC 模型，重新执行仿真；仍会更新原有结果文件与图表，请先备份。
+各章节原入口仍然运行原实验，随后以中文输出本次计算结果；不会用存档值替换重新计算值。
+
+四、本次验证范围与差异
+已在本环境执行第 2.1～3.3 节的六个实验模块（辨识使用原缓存），并验证中文显示。
+未重新执行 SAC 训练，也未在本环境重跑依赖 PyTorch 的两个模块；它们的核心计算源代码经语法树比对未改变，中文显示层已用随包完整存档验证。
+本次六模块复算存在 14 个非耗时数值差异，主要涉及激进 PID 振荡工况及 MPC 仅输入约束组。详见“复算与报告差异.csv”。不能保证不同数值库版本下逐位复现。
+示例：激进 PID 末 100 ms 峰峰值，本次 3.039 mm，原报告 2.817 mm；仅输入约束 MPC 峰值压力，本次 26.77 MPa，原报告 26.76 MPa。
+耗时与设备、软件环境相关，单列为性能测量，不要求与报告原测量值相同。
+保留原报告数值，不为消除差异修改底层计算。原上传文件不含完整环境锁定清单，因此本次不补造原作者的依赖版本。
+中文终端_报告存档核对.txt 为原报告数据中文展示；中文终端_本次复算.txt 为本环境实际计算输出，两者明确分开。
+
+五、逐条证据摘要
+
+[1] 崔岩. 智能流体传动与控制[M]. 武汉: 华中科技大学出版社, 2026.
+核查：按实体书记录修订；用户提供的书目截图；外部书目相互印证
+说明：ISBN 9787577232898；崔岩；华中科技大学出版社；2026。未获得出版社官网或国家图书馆的独立直读记录，不能声称已核验实体版权页。
+链接：https://www.megbook.com.hk/mall/detail.jsp?proID=4286122
+
+[2] MERRITT H E. Hydraulic control systems[M]. New York: John Wiley & Sons, 1967.
+核查：已核实；Wiley 出版社
+说明：Herbert E. Merritt；1967；ISBN 9780471596172。
+链接：https://www.wiley-vch.de/en/areas-interest/engineering/mechanical-engineering-10me/fluid-mechanics-10me3/hydraulic-control-systems-978-0-471-59617-2
+
+[3] JELALI M, KROLL A. Hydraulic servo-systems: modelling, identification and control[M]. London: Springer-Verlag, 2003.
+核查：已核实；Springer 出版社
+说明：Jelali、Kroll；London；2003。
+链接：https://link.springer.com/book/10.1007/978-1-4471-0099-7
+
+[4] 王春行. 液压控制系统[M]. 北京: 机械工业出版社, 1999.
+核查：已核实；作者所在高校出版教材书目
+说明：兰州理工大学书目第 40 项及招生参考书目均列王春行、机械工业出版社、1999；前一页面直接读取返回 412，使用检索索引并交叉核对招生书目。
+链接：https://bkjxcg03.lut.edu.cn/dbxcg/cbjcjzz.htm ; https://zhaosheng.lut.edu.cn/info/1079/2484.htm
+
+[5] 关景泰. 机电液控制技术[M]. 上海: 同济大学出版社, 2003.
+核查：原条目未核实，已替换；高校期刊引用记录与高校图书书目
+说明：原“李运华. 机电液系统控制理论与工程应用. 北京航空航天大学出版社, 2018”未找到可靠对应书目；未将检索不到等同于证明不存在。改为关景泰《机电液控制技术》，同济大学出版社，2003；保留引用序号 [5]。
+链接：https://bhxb.buaa.edu.cn/bhzk/cn/article/id/12514 ; https://hotbook.nbt.edu.cn/nbt/?clm=book&p=puber&s=%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%87%BA%E7%89%88%E7%A4%BE&what=data&y=2003
+
+[6] STORN R, PRICE K. Differential evolution—a simple and efficient heuristic for global optimization over continuous spaces[J]. Journal of Global Optimization, 1997, 11(4): 341-359.
+核查：已核实；期刊出版社论文记录
+说明：Storn、Price；Journal of Global Optimization；1997，11(4)：341–359。
+链接：https://doi.org/10.1023/A:1008202821328
+
+[7] HAIRER E, WANNER G. Solving ordinary differential equations II: stiff and differential-algebraic problems[M]. 2nd ed. Berlin: Springer, 1996.
+核查：已核实；Springer 出版社及作者主页
+说明：Hairer、Wanner；第二版；1996。
+链接：https://link.springer.com/book/10.1007/978-3-642-05221-7 ; https://www.unige.ch/~hairer/books.html
+
+[8] RAWLINGS J B, MAYNE D Q, DIEHL M. Model predictive control: theory, computation, and design[M]. 2nd ed. Madison, WI: Nob Hill Publishing, 2017.
+核查：专著真实，出版地已更正；作者提供的第二版首次印刷原书扉页与版权页
+说明：2017 年第二版；PDF 第 3～4 页明确为 Nob Hill Publishing, Madison, Wisconsin；原 Santa Barbara 是作者机构所在地，不是本版出版地。
+链接：https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-1st-printing.pdf
+
+[9] STELLATO B, BANJAC G, GOULART P, et al. OSQP: an operator splitting solver for quadratic programs[J]. Mathematical Programming Computation, 2020, 12(4): 637-672.
+核查：已核实；作者所在 Stanford 论文页面
+说明：2020，12(4)：637–672；DOI 10.1007/s12532-020-00179-2。
+链接：https://web.stanford.edu/~boyd/papers/osqp.html
+
+[10] DIEHL M, BOCK H G, SCHLÖDER J P. A real-time iteration scheme for nonlinear optimization in optimal feedback control[J]. SIAM Journal on Control and Optimization, 2005, 43(5): 1714-1736.
+核查：已核实；SIAM 期刊出版社
+说明：2005，43(5)：1714–1736；三位作者及页码吻合。
+链接：https://epubs.siam.org/doi/abs/10.1137/S0363012902400713
+
+[11] HAARNOJA T, ZHOU A, ABBEEL P, et al. Soft actor-critic: off-policy maximum entropy deep reinforcement learning with a stochastic actor[C]//Proceedings of the 35th International Conference on Machine Learning (ICML). Stockholm: PMLR, 2018: 1861-1870.
+核查：已核实；PMLR 官方会议论文集
+说明：ICML 2018；PMLR 80：1861–1870；注意不是相邻页码的 Latent Space Policies 论文。
+链接：https://proceedings.mlr.press/v80/haarnoja18b.html
+
+[12] AMES A D, COOGAN S, EGERSTEDT M, et al. Control barrier functions: theory and applications[C]//Proceedings of the 18th European Control Conference (ECC). Naples: IEEE, 2019: 3420-3431.
+核查：已核实；Caltech 作者机构论文库与作者主页
+说明：ECC 2019：3420–3431；DOI 10.23919/ECC.2019.8796030。
+链接：https://authors.library.caltech.edu/records/51yvp-rha55 ; https://coogan.ece.gatech.edu/papers/amesecc19.html
+
+[13] XIAO W, BELTA C. High-order control barrier functions[J]. IEEE Transactions on Automatic Control, 2022, 67(7): 3655-3662.
+核查：已核实；IEEE 期刊记录与作者公开论文
+说明：正式卷期为 2022，67(7)：3655–3662；DOI 含 2021 对应在线发表，不应据此把卷期年改为 2021。
+链接：https://ieeexplore.ieee.org/document/9516971/ ; https://calinbelta.com/wp-content/uploads/2023/12/High-Order_Control_Barrier_Functions.pdf
+
+[14] TOBIN J, FONG R, RAY A, et al. Domain randomization for transferring deep neural networks from simulation to the real world[C]//Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Vancouver: IEEE, 2017: 23-30.
+核查：已核实；直接读取 IEEE 页面受限；作者预印本及 DBLP 会议著录
+说明：Tobin、Fong、Ray 等；IROS 2017：23–30；DOI 10.1109/IROS.2017.8202133。IEEE 页面触发反爬，会议页码由 DBLP 交叉核对。
+链接：https://arxiv.org/abs/1703.06907 ; https://dblp.org/rec/conf/iros/TobinFRSZA17.html
+
+[15] JACOB B, KLIGYS S, CHEN B, et al. Quantization and training of neural networks for efficient integer-arithmetic-only inference[C]//Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). Salt Lake City: IEEE, 2018: 2704-2713.
+核查：已核实；CVF 官方开放论文库
+说明：CVPR 2018：2704–2713；作者和题名吻合。
+链接：https://openaccess.thecvf.com/content_cvpr_2018/html/Jacob_Quantization_and_Training_CVPR_2018_paper.html
